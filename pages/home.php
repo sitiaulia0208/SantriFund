@@ -170,15 +170,9 @@ $result_riwayat = $conn->query($query_riwayat);
                     while ($row = $result_riwayat->fetch_assoc()){
                      
                 ?>
-                    }
-                }
-
-                while ($row = $result_riwayat->fetch_assoc()) {
-                    ?> 
-
                     <tr> 
                         <td><?= $no++ ?></td>
-                        <td><?= $row['tanggal_transaksi']?></td>
+                        <td><?= date('d-m-Y H:i', strtotime($row['tanggal_transaksi'])) ?></td>
                         <td><?= $row['keterangan']?></td>
                         <td>
                             <span class="badge <?=$row['jenis_transaksi'] == 'pemasukan' ? 'text-bg-success' : 'text-bg-danger' ?>" >
@@ -189,8 +183,18 @@ $result_riwayat = $conn->query($query_riwayat);
                     </tr>
 
                 <?php
-                }
+                    }
+                } else {
                 ?>
+
+                    <tr>
+                        <td colspan="5" class="text-center text-secondary py-4">
+                            Belum Ada Transaksi
+                        </td>
+                    </tr>
+
+                <?php
+                }?>
             </tbody>
 
         </table>
