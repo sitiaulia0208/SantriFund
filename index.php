@@ -10,7 +10,7 @@
 
     <?php include "koneksi.php"; ?>
     
-    <header class="container-fluid p-3 px-4" style="background-color: #EAE4F4;">
+    <header class="container-fluid p-3 pxw-4" style="background-color: #EAE4F4;">
 
         <div class="d-flex justify-content-between align-items-center">
 

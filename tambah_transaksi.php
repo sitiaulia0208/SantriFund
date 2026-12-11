@@ -37,6 +37,18 @@
                         <option value="pengeluaran">Pengeluaran</option>
                     </select>
                 </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Jumlah Transaksi</label>
+
+                    <input type="number"
+                           name="jumlah"
+                           class="form-control"
+                           placeholder="Masukkan Jumlah Transaksi"
+                           min="1"
+                           required>
+
+                </div>
             </form> 
 
         </div>
