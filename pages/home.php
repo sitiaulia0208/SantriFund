@@ -145,6 +145,12 @@ $result_riwayat = $conn->query($query_riwayat);
         Riwayat Transaksi Saat Ini
     </h4>
 
+    <a href="tambah_transaksi.php"
+        class="btn mt-3"
+        style="background-color: #594875; color: white;">
+            + Tambah Transaksi    
+    </a>
+
     <div class="tabel-responsive mt-3">
 
         <table class="table tabele-hover align-middle">
