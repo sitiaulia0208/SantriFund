@@ -111,6 +111,7 @@ $result = $conn->query($query);
                     <th>Nama Kategori</th>
                     <th>Jenis Transaksi</th>
                     <th>Keterangan</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
 
@@ -129,6 +130,12 @@ $result = $conn->query($query);
                         <td><?= htmlspecialchars($row['nama_kategori']) ?></td>
                         <td><?= htmlspecialchars($row['jenis_transaksi']) ?></td>
                         <td><?= htmlspecialchars($row['keterangan'] ?? '-') ?></td>
+                        <td>
+                            <a href="edit_kategori.php?id=<?= $row['id_kategori'] ?>"
+                                class="btn btn-warning btn-sm">
+                                    Edit
+                            </a>
+                        </td>
                     </tr>
 
                 <?php 
@@ -137,7 +144,7 @@ $result = $conn->query($query);
                 ?>
 
                     <tr>
-                        <td colspan="4" class="text-center">
+                        <td colspan="5" class="text-center">
                             Belum ada kategori.
                         </td>
                     </tr>
