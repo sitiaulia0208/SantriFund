@@ -165,6 +165,8 @@ $result_riwayat = $conn->query($query_riwayat);
                     <th class="text-secondary">Jumlah</th>
                 </tr>
 
+                <th>Aksi</th>
+
             </thead>
 
             <tbody>
@@ -186,9 +188,24 @@ $result_riwayat = $conn->query($query_riwayat);
                             </span> 
                         </td>
                         <td> Rp<?= number_format($row['jumlah'],0, ',', '.') ?></td>
+                        <td>
+                            <a href="edit_transaksi.php?id=<?= $row['id_transaksi'] ?>"
+                               class="btn btn-warning btn-sm">
+                               Edit
+                            </a>
+                            
+                            <a href="hapus_transaksi.php?id=<?= $row['id_transaksi'] ?>"
+                            class="btn btn-danger btn-sm">
+                            Hapus
+                            </a>
+                        </td>
                     </tr>
+                
+                        
 
                 <?php
+
+                
                     }
                 } else {
                 ?>
