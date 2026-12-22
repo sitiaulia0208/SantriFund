@@ -135,6 +135,11 @@ $result = $conn->query($query);
                                 class="btn btn-warning btn-sm">
                                     Edit
                             </a>
+
+                            <a href="hapus_kategori.php?id=<?= $row['id_kategori'] ?>"
+                                class="btn btn-danger btn-sm">
+                                Hapus
+                            </a>
                         </td>
                     </tr>
 

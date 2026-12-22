@@ -151,9 +151,9 @@ $result_riwayat = $conn->query($query_riwayat);
             + Tambah Transaksi    
     </a>
 
-    <div class="tabel-responsive mt-3">
+    <div class="table-responsive mt-3">
 
-        <table class="table tabele-hover align-middle">
+        <table class="table table-hover align-middle">
 
             <thead>
                 
@@ -163,9 +163,10 @@ $result_riwayat = $conn->query($query_riwayat);
                     <th class="text-secondary">Keterangan</th>
                     <th class="text-secondary">Jenis</th>
                     <th class="text-secondary">Jumlah</th>
+                    <th class="text-secondary">Aksi</th>
                 </tr>
 
-                <th>Aksi</th>
+
 
             </thead>
 
@@ -211,7 +212,7 @@ $result_riwayat = $conn->query($query_riwayat);
                 ?>
 
                     <tr>
-                        <td colspan="5" class="text-center text-secondary py-4">
+                        <td colspan="6" class="text-center text-secondary py-4">
                             Belum Ada Transaksi
                         </td>
                     </tr>
