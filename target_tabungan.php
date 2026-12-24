@@ -1,6 +1,7 @@
 <?php
 
 include 'koneksi.php';
+$id_santri = 1;
 
 if (isset($_POST['simpan'])) {
 
@@ -9,7 +10,7 @@ if (isset($_POST['simpan'])) {
     $tanggal_target = $_POST['tanggal_target'];
 
     $status_target = 'berjalan';
-    $id_santri = 1;
+
     if (
         empty($nama_target) ||
         !is_numeric($target_nominal) ||
@@ -42,6 +43,18 @@ if (isset($_POST['simpan'])) {
         $stmt->close();
     }
 }
+
+$query_target = "SELECT * FROM target_tabungan
+                 WHERE id_santri = ?
+                 ORDER BY id_target DESC";
+
+$stmt_target = $conn->prepare($query_target);
+
+$stmt_target->bind_param("i", $id_santri);
+
+$stmt_target->execute();
+
+$result_target = $stmt_target->get_result();
 
 ?>
 
@@ -105,6 +118,52 @@ if (isset($_POST['simpan'])) {
                 </button>
 
             </form>
+
+            <h4 class="mt-4 mb-3" style="color: #594875;">
+                Daftar Target Tabungan
+            </h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Target</th>
+                            <th>Target Nominal</th>
+                            <th>Tanggal Target</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if ($result_target->num_rows > 0) { ?>
+                        
+                        <?php
+                        $no =1;
+
+                        while ($row = $result_target->fetch_assoc()) {
+                        ?>
+                            <tr>
+                                <td><?= $no++ ?></td>
+                                <td><?=  htmlspecialchars($row['nama_target']) ?></td>
+                                <td>Rp <?= number_format($row['target_nominal'], 0, ',', '.') ?></td>
+                                <td><?= htmlspecialchars($row['tanggal_target']) ?></td>
+                                <td><?= htmlspecialchars($row['status_target']) ?></td>
+                            </tr>
+                        <?php } ?>
+                    
+                        <?php } else { ?>
+
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    Belum ada target tabungan.
+                                </td>
+                            </tr>  
+
+                        <?php } ?>
+                    
+                    </tbody>
+                </table>
+            </div>
 
             <?php if (isset($pesan)) { ?>
                 <div class="alert alert-info mt-3">
