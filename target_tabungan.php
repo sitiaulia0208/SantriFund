@@ -132,11 +132,12 @@ $result_target = $stmt_target->get_result();
                             <th>Target Nominal</th>
                             <th>Tanggal Target</th>
                             <th>Status</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if ($result_target->num_rows > 0) { ?>
-                        
+
                         <?php
                         $no =1;
 
@@ -148,15 +149,27 @@ $result_target = $stmt_target->get_result();
                                 <td>Rp <?= number_format($row['target_nominal'], 0, ',', '.') ?></td>
                                 <td><?= htmlspecialchars($row['tanggal_target']) ?></td>
                                 <td><?= htmlspecialchars($row['status_target']) ?></td>
+                                <td>
+                                    <a href="edit_target.php?id=<?= $row['id_target'] ?>"
+                                        class="btn btn-warning btn-sm">
+                                            Edit
+                                    </a>
+
+                                    <a href="hapus_target.php?id=<?= $row['id_target'] ?>"
+                                        class="btn btn-danger btn-sm">
+                                         Hapus
+                                    </a>
+                                </td>
                             </tr>
                         <?php } ?>
                     
                         <?php } else { ?>
 
                             <tr>
-                                <td colspan="5" class="text-center text-muted">
+                                <td colspan="6" class="text-center text-muted">
                                     Belum ada target tabungan.
                                 </td>
+
                             </tr>  
 
                         <?php } ?>
